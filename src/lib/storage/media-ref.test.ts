@@ -37,6 +37,7 @@ describe("parseMediaObject", () => {
 
   it("refuses folder shapes a bucket never uses", () => {
     expect(parseMediaObject("chat-media", [USER, "a.png"])).toBeNull();
+    expect(parseMediaObject("property-media", [USER, "a.png"])).toBeNull();
     expect(parseMediaObject("avatars", [`account-${ACCOUNT}`, "a.png"])).toBeNull();
     expect(parseMediaObject("chat-media", ["account-not-a-uuid", "a.png"])).toBeNull();
   });

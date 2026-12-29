@@ -402,6 +402,8 @@ export interface Deal {
    */
   contact_id: string | null;
   conversation_id?: string;
+  /** Listing the deal is about; NULL when none or when it was deleted. */
+  property_id?: string | null;
   assigned_to?: string;
   title: string;
   value: number;
@@ -414,6 +416,64 @@ export interface Deal {
   contact?: Contact;
   stage?: PipelineStage;
   assignee?: Profile;
+  property?: Pick<Property, 'id' | 'title' | 'reference_code'> | null;
+}
+
+export type PropertyType =
+  | 'apartment'
+  | 'maisonette'
+  | 'house'
+  | 'villa'
+  | 'land'
+  | 'commercial'
+  | 'other';
+export type PropertyStatus = 'available' | 'reserved' | 'sold' | 'withdrawn';
+export type PropertyCondition =
+  | 'new'
+  | 'under_construction'
+  | 'renovated'
+  | 'good'
+  | 'needs_renovation'
+  | 'unfinished';
+export type PropertyContactRole = 'interested' | 'buyer' | 'owner';
+
+/** A real-estate listing (migration 070). */
+export interface Property {
+  id: string;
+  account_id: string;
+  user_id: string | null;
+  reference_code: string | null;
+  title: string;
+  area: string | null;
+  property_type: PropertyType;
+  status: PropertyStatus;
+  condition: PropertyCondition | null;
+  /** NULL means "price on request". */
+  price: number | null;
+  currency: string;
+  size_sqm: number | null;
+  plot_sqm: number | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  floor: string | null;
+  year_built: number | null;
+  energy_class: string | null;
+  description: string | null;
+  /** `/api/media/property-media/…` URLs in display order, cover first. */
+  photos: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PropertyContact {
+  id: string;
+  account_id: string;
+  property_id: string;
+  contact_id: string;
+  role: PropertyContactRole;
+  created_at: string;
+  contact?: Contact;
+  property?: Property;
 }
 
 export type BroadcastStatus = 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed';

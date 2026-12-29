@@ -7,7 +7,8 @@ const t = getT("LibErrors");
 /**
  * Shared media-upload helper for Supabase Storage buckets that use the
  * account-scoped path convention introduced in migration 020
- * (`flow-media`) and reused by migration 023 (`chat-media`):
+ * (`flow-media`) and reused by migrations 023 (`chat-media`) and 070
+ * (`property-media`):
  *
  *   <bucket>/account-<account_id>/<timestamp>-<basename>.<ext>
  *

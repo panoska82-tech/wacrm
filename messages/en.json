@@ -23,6 +23,7 @@
     "inbox": "Inbox",
     "notifications": "Notifications",
     "contacts": "Contacts",
+    "properties": "Properties",
     "pipelines": "Pipelines",
     "broadcasts": "Broadcasts",
     "automations": "Automations",
@@ -48,6 +49,7 @@
     "inbox": "Inbox",
     "notifications": "Notifications",
     "contacts": "Contacts",
+    "properties": "Properties",
     "pipelines": "Pipelines",
     "broadcasts": "Broadcasts",
     "automations": "Automations",
@@ -656,7 +658,8 @@
         "tags": "Tags",
         "noTags": "No tags",
         "noDeals": "No deals",
-        "addNotePlaceholder": "Add a note..."
+        "addNotePlaceholder": "Add a note...",
+        "properties": "Properties"
       },
       "actions": {
         "edit": "Edit",
@@ -714,7 +717,10 @@
       "toastCustomFieldsFailed": "Failed to save custom fields",
       "toastTemplateSent": "Template \"{name}\" sent",
       "toastTemplateFailed": "Failed to send template: {reason}",
-      "networkError": "network error"
+      "networkError": "network error",
+      "propertiesTab": {
+        "none": "No properties linked. Link this contact from the property."
+      }
     },
     "importModal": {
       "title": "Import Contacts",
@@ -786,6 +792,134 @@
       "toastRenameFailed": "Could not rename field.",
       "toastDeleteFailed": "Could not delete field.",
       "toastDeleted": "Deleted \"{name}\"."
+    }
+  },
+  "Properties": {
+    "page": {
+      "title": "Properties",
+      "subtitle": "{count, plural, =1 {1 property} other {{count} properties}}",
+      "addProperty": "Add Property",
+      "searchPlaceholder": "Search by title, area or reference",
+      "allStatuses": "All statuses",
+      "allTypes": "All types",
+      "columns": {
+        "property": "Property",
+        "type": "Type",
+        "size": "Size",
+        "price": "Price",
+        "status": "Status"
+      },
+      "plotSize": "{size} m² plot",
+      "priceOnRequest": "On request",
+      "empty": "No properties yet. Add your first one.",
+      "noMatch": "No properties match your search.",
+      "pageCount": "{page} of {total}",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "deleteTitle": "Delete property",
+      "deleteDescription": "Delete \"{title}\" and its photos? Linked deals and contacts are kept. This cannot be undone.",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "toastFailedLoad": "Failed to load properties",
+      "toastFailedDelete": "Failed to delete property",
+      "toastDeleted": "Property deleted"
+    },
+    "form": {
+      "newProperty": "New Property",
+      "editProperty": "Edit Property",
+      "title": "Title",
+      "titlePlaceholder": "e.g. Sea-view apartment, 105 m²",
+      "area": "Area",
+      "areaPlaceholder": "e.g. Kalamata",
+      "reference_code": "Reference code",
+      "property_type": "Type",
+      "status": "Status",
+      "price": "Price",
+      "pricePlaceholder": "Leave empty for \"on request\"",
+      "currency": "Currency",
+      "size_sqm": "Size (m²)",
+      "plot_sqm": "Plot (m²)",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floor": "Floor",
+      "year_built": "Year built",
+      "energy_class": "Energy class",
+      "condition": "Condition",
+      "notSet": "Not set",
+      "description": "Description",
+      "photos": "Photos",
+      "photosHint": "JPEG, PNG or WebP, up to 5 MB each. The first photo is the cover.",
+      "photoAlt": "Photo {number}",
+      "cover": "Cover photo",
+      "makeCover": "Make cover photo",
+      "removePhoto": "Remove photo",
+      "addPhotos": "Add photos",
+      "uploading": "Uploading...",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "saveChanges": "Save Changes",
+      "createProperty": "Create Property",
+      "toastTitleRequired": "Title is required",
+      "toastInvalid": "{field}: enter a valid number",
+      "toastNotLinked": "Your profile is not linked to an account.",
+      "toastFailedSave": "Failed to save property",
+      "toastCreated": "Property created",
+      "toastUpdated": "Property updated",
+      "toastPhotoType": "{name}: only JPEG, PNG and WebP photos are supported",
+      "toastPhotoSize": "{name} is larger than 5 MB",
+      "toastPhotoFailed": "Failed to upload {name}"
+    },
+    "detail": {
+      "priceOnRequest": "Price on request",
+      "people": "People",
+      "noPeople": "No contacts linked yet.",
+      "unknownContact": "Unknown contact",
+      "role": "Role",
+      "roleFor": "Role of {name}",
+      "unlink": "Unlink {name}",
+      "searchContacts": "Search contacts by name or phone",
+      "selectContact": "Select a contact",
+      "link": "Link",
+      "deals": "Deals",
+      "noDeals": "No deals for this property yet.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "toastLinked": "Contact linked",
+      "toastFailedLink": "Failed to update linked contacts",
+      "toastFailedLoad": "Failed to load linked contacts and deals"
+    },
+    "select": {
+      "search": "Search properties",
+      "choose": "Select a property",
+      "none": "No property"
+    },
+    "types": {
+      "apartment": "Apartment",
+      "maisonette": "Maisonette",
+      "house": "House",
+      "villa": "Villa",
+      "land": "Land",
+      "commercial": "Commercial",
+      "other": "Other"
+    },
+    "statuses": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "withdrawn": "Withdrawn"
+    },
+    "conditions": {
+      "new": "New",
+      "under_construction": "Under construction",
+      "renovated": "Renovated",
+      "good": "Good",
+      "needs_renovation": "Needs renovation",
+      "unfinished": "Unfinished"
+    },
+    "roles": {
+      "interested": "Interested",
+      "buyer": "Buyer",
+      "owner": "Owner"
     }
   },
   "Pipelines": {
@@ -868,7 +1002,8 @@
       "toastMarkedLost": "Marked as lost",
       "toastReopened": "Deal reopened",
       "toastFailedDelete": "Failed to delete deal",
-      "toastDeleted": "Deal deleted"
+      "toastDeleted": "Deal deleted",
+      "property": "Property"
     },
     "settings": {
       "managePipeline": "Manage Pipeline",
@@ -2488,7 +2623,8 @@
       "createFlows": "create flows",
       "createPipelines": "create pipelines",
       "createDeals": "create deals",
-      "sendMessages": "send messages"
+      "sendMessages": "send messages",
+      "addProperties": "add properties"
     }
   },
   "Presence": {

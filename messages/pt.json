@@ -23,6 +23,7 @@
     "inbox": "Caixa de entrada",
     "notifications": "Notificações",
     "contacts": "Contatos",
+    "properties": "Imóveis",
     "pipelines": "Pipelines",
     "broadcasts": "Disparos",
     "automations": "Automações",
@@ -48,6 +49,7 @@
     "inbox": "Caixa de entrada",
     "notifications": "Notificações",
     "contacts": "Contatos",
+    "properties": "Imóveis",
     "pipelines": "Pipelines",
     "broadcasts": "Disparos",
     "automations": "Automações",
@@ -656,7 +658,8 @@
         "tags": "Tags",
         "noTags": "Sem tags",
         "noDeals": "Sem negócios",
-        "addNotePlaceholder": "Adicionar uma nota..."
+        "addNotePlaceholder": "Adicionar uma nota...",
+        "properties": "Imóveis"
       },
       "actions": {
         "edit": "Editar",
@@ -714,7 +717,10 @@
       "toastCustomFieldsFailed": "Falha ao salvar os campos personalizados",
       "toastTemplateSent": "Modelo \"{name}\" enviado",
       "toastTemplateFailed": "Falha ao enviar o modelo: {reason}",
-      "networkError": "erro de rede"
+      "networkError": "erro de rede",
+      "propertiesTab": {
+        "none": "Nenhum imóvel vinculado. Vincule este contato na página do imóvel."
+      }
     },
     "importModal": {
       "title": "Importar contatos",
@@ -786,6 +792,134 @@
       "toastRenameFailed": "Não foi possível renomear o campo.",
       "toastDeleteFailed": "Não foi possível excluir o campo.",
       "toastDeleted": "\"{name}\" excluído."
+    }
+  },
+  "Properties": {
+    "page": {
+      "title": "Imóveis",
+      "subtitle": "{count, plural, =1 {1 imóvel} other {{count} imóveis}}",
+      "addProperty": "Adicionar imóvel",
+      "searchPlaceholder": "Buscar por título, região ou referência",
+      "allStatuses": "Todos os status",
+      "allTypes": "Todos os tipos",
+      "columns": {
+        "property": "Imóvel",
+        "type": "Tipo",
+        "size": "Área",
+        "price": "Preço",
+        "status": "Status"
+      },
+      "plotSize": "Terreno de {size} m²",
+      "priceOnRequest": "Sob consulta",
+      "empty": "Ainda não há imóveis. Adicione o primeiro.",
+      "noMatch": "Nenhum imóvel corresponde à busca.",
+      "pageCount": "{page} de {total}",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página",
+      "deleteTitle": "Excluir imóvel",
+      "deleteDescription": "Excluir \"{title}\" e suas fotos? Os negócios e contatos vinculados são mantidos. Esta ação não pode ser desfeita.",
+      "cancel": "Cancelar",
+      "delete": "Excluir",
+      "toastFailedLoad": "Falha ao carregar os imóveis",
+      "toastFailedDelete": "Falha ao excluir o imóvel",
+      "toastDeleted": "Imóvel excluído"
+    },
+    "form": {
+      "newProperty": "Novo imóvel",
+      "editProperty": "Editar imóvel",
+      "title": "Título",
+      "titlePlaceholder": "ex.: Apartamento com vista para o mar, 105 m²",
+      "area": "Região",
+      "areaPlaceholder": "ex.: Kalamata",
+      "reference_code": "Código de referência",
+      "property_type": "Tipo",
+      "status": "Status",
+      "price": "Preço",
+      "pricePlaceholder": "Deixe vazio para \"sob consulta\"",
+      "currency": "Moeda",
+      "size_sqm": "Área (m²)",
+      "plot_sqm": "Terreno (m²)",
+      "bedrooms": "Quartos",
+      "bathrooms": "Banheiros",
+      "floor": "Andar",
+      "year_built": "Ano de construção",
+      "energy_class": "Classe energética",
+      "condition": "Estado de conservação",
+      "notSet": "Não definido",
+      "description": "Descrição",
+      "photos": "Fotos",
+      "photosHint": "JPEG, PNG ou WebP, até 5 MB cada. A primeira foto é a capa.",
+      "photoAlt": "Foto {number}",
+      "cover": "Foto de capa",
+      "makeCover": "Usar como capa",
+      "removePhoto": "Remover foto",
+      "addPhotos": "Adicionar fotos",
+      "uploading": "Enviando...",
+      "cancel": "Cancelar",
+      "saving": "Salvando...",
+      "saveChanges": "Salvar alterações",
+      "createProperty": "Criar imóvel",
+      "toastTitleRequired": "O título é obrigatório",
+      "toastInvalid": "{field}: informe um número válido",
+      "toastNotLinked": "Seu perfil não está vinculado a uma conta.",
+      "toastFailedSave": "Falha ao salvar o imóvel",
+      "toastCreated": "Imóvel criado",
+      "toastUpdated": "Imóvel atualizado",
+      "toastPhotoType": "{name}: só são aceitas fotos JPEG, PNG e WebP",
+      "toastPhotoSize": "{name} tem mais de 5 MB",
+      "toastPhotoFailed": "Falha ao enviar {name}"
+    },
+    "detail": {
+      "priceOnRequest": "Preço sob consulta",
+      "people": "Pessoas",
+      "noPeople": "Nenhum contato vinculado ainda.",
+      "unknownContact": "Contato desconhecido",
+      "role": "Papel",
+      "roleFor": "Papel de {name}",
+      "unlink": "Desvincular {name}",
+      "searchContacts": "Buscar contatos por nome ou telefone",
+      "selectContact": "Selecione um contato",
+      "link": "Vincular",
+      "deals": "Negócios",
+      "noDeals": "Nenhum negócio para este imóvel ainda.",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "toastLinked": "Contato vinculado",
+      "toastFailedLink": "Falha ao atualizar os contatos vinculados",
+      "toastFailedLoad": "Falha ao carregar os contatos e negócios vinculados"
+    },
+    "select": {
+      "search": "Buscar imóveis",
+      "choose": "Selecione um imóvel",
+      "none": "Nenhum imóvel"
+    },
+    "types": {
+      "apartment": "Apartamento",
+      "maisonette": "Duplex",
+      "house": "Casa",
+      "villa": "Casa de alto padrão",
+      "land": "Terreno",
+      "commercial": "Comercial",
+      "other": "Outro"
+    },
+    "statuses": {
+      "available": "Disponível",
+      "reserved": "Reservado",
+      "sold": "Vendido",
+      "withdrawn": "Retirado"
+    },
+    "conditions": {
+      "new": "Novo",
+      "under_construction": "Em construção",
+      "renovated": "Reformado",
+      "good": "Bom",
+      "needs_renovation": "Precisa de reforma",
+      "unfinished": "Inacabado"
+    },
+    "roles": {
+      "interested": "Interessado",
+      "buyer": "Comprador",
+      "owner": "Proprietário"
     }
   },
   "Pipelines": {
@@ -868,7 +1002,8 @@
       "toastMarkedLost": "Marcado como perdido",
       "toastReopened": "Negócio reaberto",
       "toastFailedDelete": "Falha ao excluir o negócio",
-      "toastDeleted": "Negócio excluído"
+      "toastDeleted": "Negócio excluído",
+      "property": "Imóvel"
     },
     "settings": {
       "managePipeline": "Gerenciar pipeline",
@@ -2488,7 +2623,8 @@
       "createFlows": "criar fluxos",
       "createPipelines": "criar pipelines",
       "createDeals": "criar negócios",
-      "sendMessages": "enviar mensagens"
+      "sendMessages": "enviar mensagens",
+      "addProperties": "adicionar imóveis"
     }
   },
   "Presence": {

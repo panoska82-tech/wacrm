@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { PropertySelect } from "@/components/properties/property-select";
 
 interface DealFormProps {
   open: boolean;
@@ -66,6 +67,7 @@ export function DealForm({
   const [value, setValue] = useState("");
   const [currency, setCurrency] = useState(defaultCurrency);
   const [contactId, setContactId] = useState("");
+  const [propertyId, setPropertyId] = useState("");
   const [stageId, setStageId] = useState("");
   const [assignedTo, setAssignedTo] = useState("");
   const [expectedCloseDate, setExpectedCloseDate] = useState("");
@@ -100,6 +102,7 @@ export function DealForm({
       // contact_id is nullable when the contact has been deleted
       // (migration 004: ON DELETE SET NULL). "" means "no selection".
       setContactId(deal.contact_id ?? "");
+      setPropertyId(deal.property_id ?? "");
       setStageId(deal.stage_id);
       setAssignedTo(deal.assigned_to ?? "");
       setExpectedCloseDate(deal.expected_close_date ?? "");
@@ -109,6 +112,7 @@ export function DealForm({
       setValue("");
       setCurrency(defaultCurrency);
       setContactId("");
+      setPropertyId("");
       setStageId(defaultStageId || stages[0]?.id || "");
       setAssignedTo("");
       setExpectedCloseDate("");
@@ -194,6 +198,7 @@ export function DealForm({
       value: parseFloat(value) || 0,
       currency,
       contact_id: contactId,
+      property_id: propertyId || null,
       pipeline_id: pipelineId,
       stage_id: stageId,
       assigned_to: assignedTo || null,
@@ -335,6 +340,24 @@ export function DealForm({
                   {t("linkToConversation")}
                 </Link>
               )}
+            </div>
+
+            <div className="grid gap-2">
+              <Label className="text-muted-foreground">{t("property")}</Label>
+              <PropertySelect
+                active={open}
+                value={propertyId}
+                selected={deal?.property ?? null}
+                onChange={(property) => {
+                  setPropertyId(property?.id ?? "");
+                  // Start from the asking price, but never overwrite a
+                  // value the agent already typed.
+                  if (property?.price != null && !value.trim()) {
+                    setValue(String(property.price));
+                    setCurrency(property.currency);
+                  }
+                }}
+              />
             </div>
 
             <div className="grid grid-cols-[1fr_110px] gap-3">
