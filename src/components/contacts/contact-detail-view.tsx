@@ -6,7 +6,7 @@ import { addContactTag, deleteContactTag } from '@/lib/contacts/tag-api';
 import { useAuth } from '@/hooks/use-auth';
 import { formatCurrency } from '@/lib/currency';
 import { toast } from 'sonner';
-import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal, MessageTemplate } from '@/types';
+import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal, PropertyContact, MessageTemplate } from '@/types';
 import {
   TemplatePicker,
   type TemplateSendValues,
@@ -61,6 +61,7 @@ export function ContactDetailView({
   onUpdated,
 }: ContactDetailViewProps) {
   const t = useTranslations('Contacts.detailView');
+  const tRole = useTranslations('Properties.roles');
   const locale = useLocale();
   const supabase = createClient();
   const { accountId, defaultCurrency } = useAuth();
@@ -102,6 +103,10 @@ export function ContactDetailView({
   // Deals tab
   const [deals, setDeals] = useState<Deal[]>([]);
   const [loadingDeals, setLoadingDeals] = useState(false);
+
+  // Properties tab — links are managed from the property itself.
+  const [propertyLinks, setPropertyLinks] = useState<PropertyContact[]>([]);
+  const [loadingProperties, setLoadingProperties] = useState(false);
 
   const fetchContact = useCallback(async () => {
     if (!contactId) return;
@@ -186,6 +191,18 @@ export function ContactDetailView({
     setLoadingDeals(false);
   }, [contactId, supabase]);
 
+  const fetchProperties = useCallback(async () => {
+    if (!contactId) return;
+    setLoadingProperties(true);
+    const { data } = await supabase
+      .from('property_contacts')
+      .select('*, property:properties(*)')
+      .eq('contact_id', contactId)
+      .order('created_at', { ascending: false });
+    setPropertyLinks((data ?? []) as PropertyContact[]);
+    setLoadingProperties(false);
+  }, [contactId, supabase]);
+
   useEffect(() => {
     if (open && contactId) {
       fetchContact();
@@ -193,8 +210,18 @@ export function ContactDetailView({
       fetchNotes();
       fetchCustomFields();
       fetchDeals();
+      fetchProperties();
     }
-  }, [open, contactId, fetchContact, fetchTags, fetchNotes, fetchCustomFields, fetchDeals]);
+  }, [
+    open,
+    contactId,
+    fetchContact,
+    fetchTags,
+    fetchNotes,
+    fetchCustomFields,
+    fetchDeals,
+    fetchProperties,
+  ]);
 
   async function copyPhone() {
     if (!contact) return;
@@ -451,7 +478,7 @@ export function ContactDetailView({
 
             {/* Tabs */}
             <Tabs defaultValue="details" className="flex-1 flex flex-col min-h-0">
-              <TabsList className="bg-muted/50 border-b border-border mx-4 mt-3">
+              <TabsList className="mx-4 mt-3 h-auto! flex-wrap justify-start border-b border-border bg-muted/50 [&>button]:h-7 [&>button]:flex-none">
                 <TabsTrigger
                   value="details"
                   className="data-active:bg-muted data-active:text-primary text-muted-foreground"
@@ -481,6 +508,12 @@ export function ContactDetailView({
                   className="data-active:bg-muted data-active:text-primary text-muted-foreground"
                 >
                   {t('tabs.deals')}
+                </TabsTrigger>
+                <TabsTrigger
+                  value="properties"
+                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                >
+                  {t('tabs.properties')}
                 </TabsTrigger>
               </TabsList>
 
@@ -741,6 +774,43 @@ export function ContactDetailView({
                         </div>
                       </div>
                     ))}
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Properties Tab */}
+              <TabsContent value="properties" className="flex-1 overflow-y-auto px-4 py-3">
+                {loadingProperties ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="size-5 animate-spin text-primary" />
+                  </div>
+                ) : propertyLinks.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">{t('propertiesTab.none')}</p>
+                ) : (
+                  <div className="space-y-2">
+                    {propertyLinks.map(({ id, role, property }) =>
+                      property ? (
+                        <div
+                          key={id}
+                          className="rounded-lg border border-border bg-muted/50 p-3"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-sm font-medium text-foreground">
+                              {property.title}
+                            </p>
+                            <span className="shrink-0 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                              {tRole(role)}
+                            </span>
+                          </div>
+                          <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                            <span className="truncate">{property.area}</span>
+                            {property.price !== null && (
+                              <span>{formatCurrency(property.price, property.currency)}</span>
+                            )}
+                          </div>
+                        </div>
+                      ) : null,
+                    )}
                   </div>
                 )}
               </TabsContent>

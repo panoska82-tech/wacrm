@@ -9,6 +9,21 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased]
+
+> **Migration required:** apply `supabase/migrations/070_properties.sql`
+> before starting the new version (adds the `properties` and
+> `property_contacts` tables, `deals.property_id` and the private
+> `property-media` storage bucket). The Pipelines page reads the new
+> column, so it fails to load deals until the migration has run.
+
+### Added
+
+- **Properties.** A new page for real-estate listings: title, area, type,
+  size, price, status, description, photos and the usual facts (plot,
+  rooms, floor, year, energy class, condition). Link contacts to a
+  property as interested, buyer or owner, and pick a property on a deal.
+
 ## [0.8.1] — 2026-07-10
 
 Fixes inbound chats fragmenting into multiple threads for the same

@@ -33,6 +33,10 @@ BEGIN
   VALUES ('f1000000-0000-4000-8000-00000000000a', 'f0000000-0000-4000-8000-00000000000a', 'A stage'),
          ('f1000000-0000-4000-8000-00000000000b', 'f0000000-0000-4000-8000-00000000000b', 'B stage');
 
+  INSERT INTO properties (id, user_id, account_id, title)
+  VALUES ('f2000000-0000-4000-8000-00000000000a', 'a0000000-0000-4000-8000-000000000001', v_a, 'A property'),
+         ('f2000000-0000-4000-8000-00000000000b', 'b0000000-0000-4000-8000-000000000002', v_b, 'B property');
+
   ALTER TABLE deals DISABLE TRIGGER deals_enforce_pipeline_account;
   INSERT INTO deals (user_id, account_id, pipeline_id, stage_id, contact_id, title, value, status)
   VALUES ('b0000000-0000-4000-8000-000000000002', v_b, 'f0000000-0000-4000-8000-00000000000a',
@@ -129,6 +133,69 @@ BEGIN
     RAISE EXCEPTION 'a deal was moved onto another account''s stage';
   EXCEPTION WHEN check_violation THEN NULL;
   END;
+
+  IF EXISTS (SELECT 1 FROM properties WHERE title = 'A property') THEN
+    RAISE EXCEPTION 'another account''s property is readable';
+  END IF;
+
+  BEGIN
+    INSERT INTO properties (account_id, title) VALUES (current_setting('ci.account_a')::uuid, 'planted');
+    RAISE EXCEPTION 'a property was created in another account';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+
+  BEGIN
+    UPDATE deals SET property_id = 'f2000000-0000-4000-8000-00000000000a' WHERE title = 'own deal';
+    RAISE EXCEPTION 'a deal was linked to another account''s property';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+
+  BEGIN
+    INSERT INTO property_contacts (account_id, property_id, contact_id)
+    VALUES (current_setting('ci.account_b')::uuid, 'f2000000-0000-4000-8000-00000000000a',
+            'c0000000-0000-4000-8000-00000000000b');
+    RAISE EXCEPTION 'a contact was linked to another account''s property';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+
+  BEGIN
+    INSERT INTO property_contacts (account_id, property_id, contact_id)
+    VALUES (current_setting('ci.account_b')::uuid, 'f2000000-0000-4000-8000-00000000000b',
+            'c0000000-0000-4000-8000-00000000000a');
+    RAISE EXCEPTION 'another account''s contact was linked to a property';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+
+  UPDATE deals SET property_id = 'f2000000-0000-4000-8000-00000000000b' WHERE title = 'own deal';
+  INSERT INTO property_contacts (account_id, property_id, contact_id, role)
+  VALUES (current_setting('ci.account_b')::uuid, 'f2000000-0000-4000-8000-00000000000b',
+          'c0000000-0000-4000-8000-00000000000b', 'buyer');
+END;
+$$;
+
+RESET ROLE;
+UPDATE profiles SET account_role = 'viewer' WHERE user_id = 'b0000000-0000-4000-8000-000000000002';
+SET LOCAL ROLE authenticated;
+
+DO $$
+DECLARE
+  v_count INTEGER;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM properties WHERE title = 'B property') THEN
+    RAISE EXCEPTION 'a viewer cannot read their account''s properties';
+  END IF;
+
+  BEGIN
+    INSERT INTO properties (account_id, title) VALUES (current_setting('ci.account_b')::uuid, 'by viewer');
+    RAISE EXCEPTION 'a viewer created a property';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+
+  UPDATE properties SET title = 'by viewer';
+  GET DIAGNOSTICS v_count = ROW_COUNT;
+  IF v_count <> 0 THEN
+    RAISE EXCEPTION 'a viewer edited a property';
+  END IF;
 
   RAISE NOTICE 'tenant write checks passed';
 END;

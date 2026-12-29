@@ -118,8 +118,8 @@ app reads it from a header your proxy sets. Choose that header with
   Attachment Storage; attachments received while it's off become
   unviewable once Meta drops them. Files over 16 MB (the bucket's
   limit) are never copied.
-- The `avatars`, `flow-media` and `chat-media` buckets are private
-  (migration 069). The app serves their files through
+- The `avatars`, `flow-media`, `chat-media` and `property-media` buckets
+  are private (migrations 069 and 070). The app serves their files through
   `GET /api/media/<bucket>/<path>`, which checks that the signed-in user
   belongs to the account that owns the file and redirects to a signed
   URL valid for 15 minutes. Media sent to WhatsApp gets a signed URL

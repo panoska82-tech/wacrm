@@ -237,6 +237,20 @@ BEGIN
     RAISE EXCEPTION 'normalize_storage_media_urls triggers are missing — migration 069 did not apply';
   END IF;
 
+  IF to_regclass('public.properties') IS NULL OR to_regclass('public.property_contacts') IS NULL THEN
+    RAISE EXCEPTION 'properties/property_contacts are missing — migration 070 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'property_contacts_enforce_account')
+     OR NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'deals_enforce_property_account') THEN
+    RAISE EXCEPTION 'the property account-check triggers are missing — migration 070 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'property-media' AND public IS FALSE) THEN
+    RAISE EXCEPTION 'the property-media bucket is missing or public — migration 070 did not apply';
+  END IF;
+  IF pg_get_functiondef('public.redeem_invitation(text)'::regprocedure) NOT LIKE '%FROM properties WHERE%' THEN
+    RAISE EXCEPTION 'redeem_invitation ignores properties — migration 070 did not apply';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
